@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: wallet-backend
+    ports:
+      - "8080:8080"
+    environment:
+      NEON_DATABASE_URL: ${NEON_DATABASE_URL}
+      UPSTASH_REDIS_URL: ${UPSTASH_REDIS_URL}
+      UPSTASH_REDIS_TOKEN: ${UPSTASH_REDIS_TOKEN}
+      UPSTASH_QSTASH_TOKEN: ${UPSTASH_QSTASH_TOKEN}
+      UPSTASH_QSTASH_DESTINATION_URL: ${UPSTASH_QSTASH_DESTINATION_URL}
+      UPSTASH_QSTASH_CURRENT_SIGNING_KEY: ${UPSTASH_QSTASH_CURRENT_SIGNING_KEY}
+      UPSTASH_QSTASH_NEXT_SIGNING_KEY: ${UPSTASH_QSTASH_NEXT_SIGNING_KEY}
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      SPRING_PROFILES_ACTIVE: docker
+    env_file:
+      - .env
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: wallet-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8080
+    depends_on:
+      - backend
+
+  mobile:
+    build:
+      context: ./mobile
+      dockerfile: Dockerfile
+    container_name: wallet-mobile
+    profiles: ["mobile"]
+    ports:
+      - "8081:8081"
+      - "19000:19000"
+      - "19001:19001"
+      - "19002:19002"
+    environment:
+      EXPO_PUBLIC_API_BASE_URL: http://localhost:8080
+    depends_on:
+      - backend

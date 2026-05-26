@@ -1,0 +1,45 @@
+# Secrets / environment
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+target/
+dist/
+mobile/dist/
+build/
+out/
+
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+.expo-shared/
+mobile/.expo/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Maven wrapper local
+.mvn/wrapper/maven-wrapper.jar
+
+# Generated PDFs / receipts
+receipts/
