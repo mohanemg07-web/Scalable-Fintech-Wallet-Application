@@ -82,7 +82,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GHCR_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Build backend
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: backend
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
@@ -90,7 +90,7 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_BACKEND }}:${{ github.sha }}
             ${{ env.REGISTRY }}/${{ env.IMAGE_BACKEND }}:latest
       - name: Build frontend
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: frontend
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
